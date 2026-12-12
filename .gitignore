@@ -1,0 +1,7 @@
+/data/
+/web/vendor/
+__pycache__/
+*.pyc
+.DS_Store
+/dist/
+*.app

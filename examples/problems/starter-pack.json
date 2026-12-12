@@ -1,0 +1,210 @@
+{
+  "format": "classjudge-problems",
+  "version": 1,
+  "problems": [
+    {
+      "id": "a-plus-b",
+      "title": "A + B",
+      "difficulty": "Easy",
+      "tags": [
+        "warm-up",
+        "input/output"
+      ],
+      "statement": "Read two integers $a$ and $b$ and print their sum.\n\n## Input\n\nOne line with two integers $a$ and $b$ separated by a space.\n\n## Output\n\nPrint $a + b$.\n\n## Constraints\n\n- $-10^9 \\le a, b \\le 10^9$\n\n> **Hint (C++ / Java):** the sum can be larger than a 32-bit `int` can hold. Use `long long` / `long`.",
+      "time_limit_ms": 1000,
+      "memory_limit_mb": 256,
+      "checker": "tokens",
+      "published": true,
+      "tests": [
+        {
+          "input": "2 3\n",
+          "output": "5\n",
+          "is_sample": true,
+          "points": 1,
+          "explanation": "$2 + 3 = 5$."
+        },
+        {
+          "input": "-7 7\n",
+          "output": "0\n",
+          "is_sample": true,
+          "points": 1,
+          "explanation": ""
+        },
+        {
+          "input": "0 0\n",
+          "output": "0\n",
+          "is_sample": false,
+          "points": 1,
+          "explanation": ""
+        },
+        {
+          "input": "1000000000 1000000000\n",
+          "output": "2000000000\n",
+          "is_sample": false,
+          "points": 1,
+          "explanation": ""
+        },
+        {
+          "input": "-1000000000 -1000000000\n",
+          "output": "-2000000000\n",
+          "is_sample": false,
+          "points": 1,
+          "explanation": ""
+        },
+        {
+          "input": "123456789 -987654321\n",
+          "output": "-864197532\n",
+          "is_sample": false,
+          "points": 1,
+          "explanation": ""
+        },
+        {
+          "input": "1 -1\n",
+          "output": "0\n",
+          "is_sample": false,
+          "points": 1,
+          "explanation": ""
+        }
+      ],
+      "starter_code": {
+        "python3": "a, b = map(int, input().split())\n# print the sum\n"
+      }
+    },
+    {
+      "id": "reverse-words",
+      "title": "Reverse the Words",
+      "difficulty": "Easy",
+      "tags": [
+        "strings"
+      ],
+      "statement": "You are given a sentence. Print the words in reverse order, separated by single spaces.\n\nA *word* is a maximal sequence of non-space characters. The input may contain extra spaces.\n\n## Input\n\nOne line of text with at least one word (at most 1000 characters).\n\n## Output\n\nThe words of the line in reverse order, separated by one space.",
+      "time_limit_ms": 1000,
+      "memory_limit_mb": 256,
+      "checker": "tokens",
+      "published": true,
+      "tests": [
+        {
+          "input": "hello world\n",
+          "output": "world hello\n",
+          "is_sample": true,
+          "points": 1,
+          "explanation": ""
+        },
+        {
+          "input": "the quick brown fox\n",
+          "output": "fox brown quick the\n",
+          "is_sample": true,
+          "points": 1,
+          "explanation": ""
+        },
+        {
+          "input": "one\n",
+          "output": "one\n",
+          "is_sample": false,
+          "points": 1,
+          "explanation": ""
+        },
+        {
+          "input": "a b c d e f g\n",
+          "output": "g f e d c b a\n",
+          "is_sample": false,
+          "points": 1,
+          "explanation": ""
+        },
+        {
+          "input": "  spaces   between   words  \n",
+          "output": "words between spaces\n",
+          "is_sample": false,
+          "points": 1,
+          "explanation": ""
+        },
+        {
+          "input": "ClassJudge makes coding class fun\n",
+          "output": "fun class coding makes ClassJudge\n",
+          "is_sample": false,
+          "points": 1,
+          "explanation": ""
+        },
+        {
+          "input": "x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x\n",
+          "output": "x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x\n",
+          "is_sample": false,
+          "points": 1,
+          "explanation": ""
+        }
+      ]
+    },
+    {
+      "id": "count-primes",
+      "title": "Counting Primes",
+      "difficulty": "Medium",
+      "tags": [
+        "math",
+        "sieve"
+      ],
+      "statement": "Given $n$, count how many prime numbers are less than or equal to $n$.\n\nA prime is an integer $p \\ge 2$ whose only positive divisors are $1$ and $p$.\n\n## Input\n\nA single integer $n$.\n\n## Output\n\nThe number of primes $p$ with $2 \\le p \\le n$.\n\n## Constraints\n\n- $1 \\le n \\le 5 \\cdot 10^6$\n\nChecking every number by trial division is too slow for the largest tests \u2014 look up the *Sieve of Eratosthenes*. The last two hidden tests are worth extra points.",
+      "time_limit_ms": 1000,
+      "memory_limit_mb": 256,
+      "checker": "tokens",
+      "published": true,
+      "tests": [
+        {
+          "input": "10\n",
+          "output": "4\n",
+          "is_sample": true,
+          "points": 1,
+          "explanation": "The primes up to 10 are 2, 3, 5 and 7."
+        },
+        {
+          "input": "1\n",
+          "output": "0\n",
+          "is_sample": true,
+          "points": 1,
+          "explanation": ""
+        },
+        {
+          "input": "2\n",
+          "output": "1\n",
+          "is_sample": false,
+          "points": 1,
+          "explanation": ""
+        },
+        {
+          "input": "100\n",
+          "output": "25\n",
+          "is_sample": false,
+          "points": 1,
+          "explanation": ""
+        },
+        {
+          "input": "1000\n",
+          "output": "168\n",
+          "is_sample": false,
+          "points": 1,
+          "explanation": ""
+        },
+        {
+          "input": "99991\n",
+          "output": "9592\n",
+          "is_sample": false,
+          "points": 1,
+          "explanation": ""
+        },
+        {
+          "input": "1000000\n",
+          "output": "78498\n",
+          "is_sample": false,
+          "points": 2,
+          "explanation": ""
+        },
+        {
+          "input": "5000000\n",
+          "output": "348513\n",
+          "is_sample": false,
+          "points": 3,
+          "explanation": ""
+        }
+      ]
+    }
+  ]
+}

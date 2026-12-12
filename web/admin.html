@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClassJudge · Teacher</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%237a5af8'/><text x='16' y='22' font-size='15' text-anchor='middle' fill='white' font-family='monospace'>&lt;/&gt;</text></svg>">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/admin"><span class="logo">&lt;/&gt;</span>ClassJudge <span class="badge">Teacher</span></a>
+  <nav class="tabs hidden" id="nav">
+    <button data-view="live">Live</button>
+    <button data-view="problems">Problems</button>
+    <button data-view="students">Students</button>
+    <button data-view="scoreboard">Scoreboard</button>
+    <button data-view="settings">Settings</button>
+  </nav>
+  <span class="spacer"></span>
+  <span id="liveDot" class="muted small hidden" title="Live updates"><span class="dot ok"></span> live</span>
+  <button class="ghost sm" id="themeBtn" title="Toggle dark mode">◐</button>
+  <button class="sm hidden" id="logoutBtn">Sign out</button>
+</header>
+
+<div id="loginView" class="center-screen hidden">
+  <form class="card login-card" id="loginForm">
+    <div class="card-b">
+      <h2 id="loginTitle">Teacher sign in</h2>
+      <p class="muted" id="loginHint" style="margin:0"></p>
+      <label class="field">Password<input type="password" id="loginPw" autocomplete="current-password" required></label>
+      <label class="field hidden" id="pw2Field">Repeat password<input type="password" id="loginPw2" autocomplete="new-password"></label>
+      <div class="err" id="loginErr"></div>
+      <button class="primary" type="submit" id="loginBtn">Sign in</button>
+    </div>
+  </form>
+</div>
+
+<main id="app" class="hidden">
+  <section data-view="live" class="view"></section>
+  <section data-view="problems" class="view"></section>
+  <section data-view="editor" class="view"></section>
+  <section data-view="students" class="view"></section>
+  <section data-view="scoreboard" class="view"></section>
+  <section data-view="settings" class="view"></section>
+</main>
+<script src="/common.js"></script>
+<script src="/admin.js"></script>
+</body>
+</html>

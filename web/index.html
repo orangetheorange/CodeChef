@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClassJudge</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232f6fed'/><text x='16' y='22' font-size='15' text-anchor='middle' fill='white' font-family='monospace'>&lt;/&gt;</text></svg>">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/student.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><span class="logo">&lt;/&gt;</span>ClassJudge</a>
+  <button class="ghost sm" id="toggleList" title="Show/hide problem list">☰ Problems</button>
+  <span class="spacer"></span>
+  <button class="ghost sm" id="themeBtn" title="Toggle dark mode">◐</button>
+  <span id="who" class="muted hidden"></span>
+  <button class="sm hidden" id="logoutBtn">Sign out</button>
+</header>
+
+<div id="joinView" class="center-screen hidden">
+  <form class="card login-card" id="joinForm">
+    <div class="card-b">
+      <h2>Join the class</h2>
+      <p class="muted" style="margin:0">Pick your name and a PIN. Use the same name and PIN next time to get your work back.</p>
+      <label class="field">Your name<input type="text" id="joinName" maxlength="40" autocomplete="name" required></label>
+      <label class="field">PIN (4–12 letters or digits)<input type="password" id="joinPin" maxlength="12" required></label>
+      <label class="field hidden" id="codeField">Class code<input type="text" id="joinCode" autocomplete="off"></label>
+      <div class="err" id="joinErr"></div>
+      <button class="primary" type="submit">Join</button>
+    </div>
+  </form>
+</div>
+
+<div id="mainView" class="layout hidden">
+  <aside id="probList" class="plist">
+    <div class="plist-h">Problems</div>
+    <div id="probItems"></div>
+  </aside>
+  <section id="leftPane" class="pane statement-pane">
+    <div id="statement" class="statement"><div class="empty">Choose a problem from the list.</div></div>
+  </section>
+  <div class="gutter-x" id="gutterX"></div>
+  <section id="rightPane" class="pane work-pane">
+    <div class="toolbar">
+      <select id="langSel" title="Language"></select>
+      <button class="ghost sm" id="resetBtn" title="Replace your code with the starter template">↺ Reset</button>
+      <span class="spacer"></span>
+      <span class="muted small hide-narrow"><kbd>⌘</kbd>+<kbd>↵</kbd> run · <kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>↵</kbd> submit</span>
+      <button id="runBtn" title="Run with your own input">▶ Run</button>
+      <button id="submitBtn" class="success" title="Submit for grading">Submit</button>
+    </div>
+    <div id="editor" class="editor"></div>
+    <div class="gutter-y" id="gutterY" data-invert="1"></div>
+    <div id="bottom" class="bottom">
+      <div class="btabs">
+        <button data-tab="io" class="active">Input / Output</button>
+        <button data-tab="result">Result</button>
+        <button data-tab="subs">My submissions</button>
+      </div>
+      <div class="bbody">
+        <div data-pane="io" class="io">
+          <div class="io-col">
+            <div class="io-h">Input <span class="spacer"></span><select id="sampleSel" class="sm-select"></select></div>
+            <textarea id="stdin" class="mono" spellcheck="false" placeholder="Type input for your program here"></textarea>
+          </div>
+          <div class="io-col">
+            <div class="io-h">Output <span class="spacer"></span><span id="runMeta" class="muted small"></span></div>
+            <div id="runOut" class="run-out mono"><span class="muted">Press Run to see your program's output.</span></div>
+          </div>
+        </div>
+        <div data-pane="result" class="hidden scroll" id="resultPane"><div class="empty">Submit your code to see the result.</div></div>
+        <div data-pane="subs" class="hidden scroll" id="subsPane"></div>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="/common.js"></script>
+<script src="/student.js"></script>
+</body>
+</html>
