@@ -17,8 +17,8 @@ AI assistants on the teacher's Mac (Claude Code, Claude Desktop, Cursor, VS Code
 ## Quick start
 
 ```bash
-git clone https://github.com/<you>/classjudge.git
-cd classjudge
+git clone https://github.com/orangetheorange/CodeChef.git
+cd CodeChef
 ./start.command            # or double-click start.command in Finder
 ```
 
