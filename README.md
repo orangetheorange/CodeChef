@@ -14,7 +14,22 @@ AI assistants on the teacher's Mac (Claude Code, Claude Desktop, Cursor, VS Code
 
 ---
 
-## Quick start
+## Download (Mac app)
+
+Get **ClassJudge-x.y.z.dmg** from the [Releases page](https://github.com/orangetheorange/CodeChef/releases/latest). It runs on Apple silicon and Intel Macs, macOS 12 or newer.
+
+1. Open the DMG and drag **ClassJudge** into **Applications**.
+2. The first time, **right-click ClassJudge → Open → Open**. The app is not notarized by Apple, so a normal double-click is blocked once. If macOS says the app is damaged, run `xattr -dr com.apple.quarantine /Applications/ClassJudge.app`.
+3. If asked, install Apple's **Command Line Tools**. They provide Python 3 and the C++ compiler that grade students' code.
+
+The app starts the server for you and has two tabs:
+
+* **Server:** start/stop, port, HTTPS on/off, the addresses students should open (click to copy), and the server log.
+* **Teacher Dashboard:** the full teacher dashboard inside the app. You can also open it in your browser.
+
+Quitting the app stops the server. Data is kept in `~/Library/Application Support/ClassJudge`.
+
+## Run from source
 
 ```bash
 git clone https://github.com/orangetheorange/CodeChef.git
@@ -35,7 +50,6 @@ The terminal and the **Live** page show the address students should open, for ex
 
 **Java:** install a JDK 25, for example [Eclipse Temurin](https://adoptium.net). If no JDK 17 is installed, "Java 17" uses JDK 25 with `javac --release 17`, which enforces the Java 17 language and API. Install Temurin 17 as well to run it on a real Java 17 VM.
 
-**Dock app:** `scripts/make_app.sh` builds `dist/ClassJudge.app`, which opens ClassJudge in a Terminal window. Drag it to the Dock.
 
 ### Command-line options
 
@@ -168,6 +182,13 @@ To make "older Java" target Java 11 instead, set `"java_old": {"release": 11}`. 
 /usr/bin/python3 tests/smoke_test.py   # starts a server on a temp folder and tests every language, the APIs and MCP
 ```
 
+Build the Mac app, DMG and zip into `dist/`. The app is universal (arm64 + x86_64) and needs only the Command Line Tools:
+
+```bash
+scripts/build_release.sh                       # ad-hoc signed
+SIGN_IDENTITY="Developer ID Application: …" scripts/build_release.sh   # with your own certificate
+```
+
 Layout:
 
 ```
@@ -175,6 +196,8 @@ classjudge/      server (stdlib only): __main__ (startup), server (HTTP API), ju
                  problems (CRUD), mcp (MCP server), db (SQLite), config, vendor (front-end libraries)
 web/             student app (index.html, student.js), teacher app (admin.html, admin.js), shared common.js
 include/bits/    stdc++.h shim for clang
+macos/           native app (AppKit + WKWebView) that runs the bundled server, and its icon
+scripts/         build_release.sh: .app, .dmg and .zip
 mcp_stdio.py     stdio-to-HTTP MCP bridge
 examples/        example problem pack
 ```

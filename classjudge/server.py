@@ -179,8 +179,10 @@ class App:
                 "claude_code": 'claude mcp add --transport http classjudge %s --header "Authorization: Bearer %s"'
                                % (mcp_url, token),
                 "stdio_command": ["/usr/bin/python3", stdio],
-                "desktop_json": json.dumps({"mcpServers": {"classjudge": {
-                    "command": "/usr/bin/python3", "args": [stdio]}}}, indent=2),
+                "desktop_json": json.dumps({"mcpServers": {"classjudge": dict(
+                    {"command": "/usr/bin/python3", "args": [stdio]},
+                    **({} if os.path.realpath(self.data_dir) == os.path.realpath(os.path.join(APP_DIR, "data"))
+                       else {"env": {"CLASSJUDGE_DATA": self.data_dir}}))}}, indent=2),
                 "http_json": json.dumps({"mcpServers": {"classjudge": {
                     "type": "http", "url": mcp_url, "headers": {"Authorization": "Bearer " + token}}}}, indent=2),
             },

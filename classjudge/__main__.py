@@ -140,7 +140,7 @@ def main(argv=None):
     if ctx:
         print(" (Self-signed certificate: browsers show a warning the first time;")
         print("  choose 'Advanced' -> 'Proceed' / 'Visit this website'.)")
-    print(" Press Ctrl+C to stop.")
+    print(" Use 'Stop Server' in the app to stop." if os.environ.get("CLASSJUDGE_GUI") else " Press Ctrl+C to stop.")
     print("=" * 64)
     sys.stdout.flush()
 

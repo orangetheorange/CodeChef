@@ -15,7 +15,9 @@ import urllib.error
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.environ.get("CLASSJUDGE_DATA", os.path.join(HERE, "data"))
+APP_SUPPORT = os.path.expanduser("~/Library/Application Support/ClassJudge")
+DATA = os.environ.get("CLASSJUDGE_DATA") or (
+    os.path.join(HERE, "data") if os.path.isdir(os.path.join(HERE, "data")) else APP_SUPPORT)
 
 
 def load_config():
